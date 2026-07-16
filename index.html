@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sampa de Papel - Memórias de São Paulo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="sp-theme light-mode"> <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>new window.VLibras.Widget('https://vlibras.gov.br/app');</script>
+
+    <header class="site-header">
+        <div class="logo">
+            <span class="logo-icon">🏢</span>
+            <span class="logo-text">Sampa de Papel</span>
+        </div>
+        
+        <div class="narrator-header-widget">
+            <div class="widget-controls">
+                <span>🎙️ Narrador:</span>
+                <select id="voice-select">
+                    <option value="female">Feminina</option>
+                    <option value="male">Masculina</option>
+                </select>
+                <button id="btn-activate" class="btn-widget-gold" onclick="ativarNarrador()">Ativar</button>
+                <button id="btn-deactivate" class="btn-widget-red active-btn" onclick="desativarNarrador()">Desativar</button>
+            </div>
+            <div class="equalizer" id="equalizer">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+
+        <div class="header-controls">
+            <button id="theme-toggle" class="btn-theme-toggle" onclick="toggleTheme()" title="Alternar tema">
+                <span class="theme-icon">🌗</span>
+                <span class="theme-text">Modo Escuro</span>
+            </button>
+            <nav class="nav-menu">
+                <button onclick="irParaPagina(0)">Capa</button>
+                <button onclick="irParaPagina(1)">História</button>
+                <button onclick="irParaPagina(3)">Turismo</button>
+                <button onclick="irParaPagina(6)">Desenvolvedor</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="book-container sp-bg-overlay">
+        <div class="book" id="book">
+            
+            <div class="paper active" id="p1" style="z-index: 11;">
+                <div class="front cover-front">
+                    <div class="cover-content">
+                        <h1>Memórias de São Paulo</h1>
+                        <p>Uma viagem interativa pela história, arquitetura e segredos da maior metrópole da América Latina.</p>
+                    </div>
+                    <button class="btn-open" onclick="proximaPagina()">Abrir Livro 📖</button>
+                </div>
+                <div class="back page-texture">
+                    <div class="page-content center" style="text-align: center; justify-content: center; height: 100%; display: flex; flex-direction: column;">
+                        <h3>Introdução</h3>
+                        <p style="margin-top: 15px;">Prepare-se para folhear as páginas que guardam a alma de São Paulo.</p>
+                        <p>Use os botões de navegação, arraste ou clique nas páginas para avançar nesta jornada paulistana.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="paper" id="p2" style="z-index: 10;">
+                <div class="front page-texture">
+                    <div class="page-content">
+                        <h2>Sua História</h2>
+                        <p>Fundada em 25 de janeiro de 1554 por padres jesuítas, entre eles Manuel da Nóbrega e José de Anchieta, a cidade nasceu ao redor do histórico Pátio do Colégio.</p>
+                        <p>O que começou como um pequeno ponto de catequese expandiu-se rapidamente e, séculos mais tarde, transformou-se no coração financeiro e multicultural do Brasil.</p>
+                        <span class="page-number">Pág. 1</span>
+                    </div>
+                </div>
+                <div class="back page-texture">
+                    <div class="page-content">
+                        <h2>Evolução Urbana</h2>
+                        <p>A riqueza trazida pelo plantio de café e a forte industrialização atraíram imigrantes de todo o mundo para São Paulo.</p>
+                        <p>Essa mistura de povos moldou uma cidade plural, dona de uma energia incansável, onde a arquitetura antiga convive lado a lado com os arranha-céus modernos.</p>
+                        <span class="page-number">Pág. 2</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="paper" id="p3" style="z-index: 9;">
+                <div class="front page-texture">
+                    <div class="page-content">
+                        <h2>Avenida Paulista</h2>
+                        <div class="monument-frame">
+                            <img src="imagens/paulista.jpg" alt="Avenida Paulista e MASP">
+                        </div>
+                        <p class="caption">A icônica Avenida Paulista e o MASP</p>
+                        <p>O coração financeiro e cultural da cidade. Abriga o MASP com sua arquitetura arrojada de Lina Bo Bardi, além de museus, centros culturais e milhares de histórias diárias.</p>
+                        <span class="page-number">Pág. 3</span>
+                    </div>
+                </div>
+                <div class="back page-texture">
+                    <div class="page-content">
+                        <h2>Bairro da Liberdade</h2>
+                        <div class="monument-frame">
+                            <img src="imagens/liberdade.jpg" alt="Bairro da Liberdade decorado com as tradicionais lanternas">
+                        </div>
+                        <p class="caption">Lanternas típicas decorando as ruas da Liberdade</p>
+                        <p>A maior comunidade japonesa fora do Japão. Um reduto de rica cultura, gastronomia oriental marcante, feiras de artesanato e as icônicas luminárias vermelhas de estilo Suzuran.</p>
+                        <span class="page-number">Pág. 4</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="paper" id="p4" style="z-index: 8;">
+                <div class="front page-texture">
+                    <div class="page-content">
+                        <h2>Catedral da Sé</h2>
+                        <div class="monument-frame">
+                            <img src="imagens/se.jpg" alt="Catedral Metropolitana da Sé">
+                        </div>
+                        <p class="caption">A monumental Catedral Metropolitana da Sé</p>
+                        <p>Localizada no marco zero da capital, é uma imponente catedral neogótica, famosa por suas torres pontiagudas e cúpulas inspiradas na arquitetura renascentista de Florença.</p>
+                        <span class="page-number">Pág. 5</span>
+                    </div>
+                </div>
+                <div class="back page-texture">
+                    <div class="page-content">
+                        <h2>Quem Somos</h2>
+                        <div style="display: flex; gap: 15px; align-items: center; margin-bottom: 15px;">
+                            <div class="avatar-frame">
+                                <img src="imagens/avatar.jpg" alt="Foto do Fundador">
+                            </div>
+                            <div>
+                                <h3 style="font-size: 1.2rem; margin: 0; color: #111;">Nosso Fundador</h3>
+                                <p style="font-size: 0.9rem; margin: 0; color: #555;">Explorador Urbano</p>
+                            </div>
+                        </div>
+                        <blockquote style="font-size: 0.95rem; margin: 5px 0;">
+                            "Mapear São Paulo de forma interativa é dar vida à história: cada rua tem um segredo guardado esperando para ser descoberto pelo mundo."
+                        </blockquote>
+                        <span class="page-number">Pág. 6</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="paper" id="p5" style="z-index: 7;">
+                <div class="front page-texture">
+                    <div class="page-content">
+                        <h2>O Desenvolvedor</h2>
+                        <div class="portfolio-header">
+                            <div class="dev-photo-polaroid">
+                                <img src="./imagens/IMG_20250519_180340.jpg" alt="Foto Profissional de Kauê Vieira Rodrigues">
+                            </div>
+                            <div>
+                                <h3 style="margin: 0; font-size: 1.3rem;">Kauê Vieira Rodrigues</h3>
+                                <p class="cargo-title">Desenvolvedor Júnior</p>
+                            </div>
+                        </div>
+                        <p style="margin-top: 15px;">Esse projeto representa um grande marco de evolução profissional. Partindo do absoluto zero no desenvolvimento web, a proposta foi unir o analógico do papel ao poder da tecnologia moderna.</p>
+                        <blockquote class="custom-quote">
+                            "Antes eu não sabia nada, e hoje estou desenvolvendo sites. O segredo é ter paciência, persistência e nunca desistir, afinal, tempo é dinheiro."
+                        </blockquote>
+                        <span class="page-number">Pág. 7</span>
+                    </div>
+                </div>
+                <div class="back page-texture">
+                    <div class="page-content">
+                        <h2>Bastidores do Site</h2>
+                        <p><strong>O Desafio:</strong> Criar e codificar o projeto de forma totalmente autoral e personalizada. Desenvolver interfaces exige tempo, paciência e testes constantes para que o resultado final seja impecável.</p>
+                        <p><strong>Tecnologias Utilizadas:</strong></p>
+                        <ul style="margin-left: 20px; font-size: 0.95rem; margin-bottom: 10px;">
+                            <li><strong>HTML5:</strong> Estruturação semântica do livro.</li>
+                            <li><strong>CSS3 Avançado:</strong> Efeitos de renderização, perspectiva 3D e temas dinâmicos.</li>
+                            <li><strong>Vanilla JavaScript:</strong> Lógica de virada por botões, gestos de arrastar, cliques diretos e chaveador de tema.</li>
+                            <li><strong>Web Speech API:</strong> Mecanismo de acessibilidade de áudio por TTS.</li>
+                        </ul>
+                        <span class="page-number">Pág. 8</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="paper" id="p6" style="z-index: 6;">
+                <div class="front cover-back">
+                    <div class="cover-content" style="padding: 20px;">
+                        <h2 style="color: #d4af37; border-bottom: 2px solid #d4af37; margin-bottom: 15px;">Fim da Jornada</h2>
+                        <p style="margin: 20px 0; color: #eee; font-size: 1.1rem;">Obrigado por explorar São Paulo com o Sampa de Papel!</p>
+                        <button class="btn-open" onclick="irParaPagina(0)">Voltar ao Início 🔄</button>
+                    </div>
+                </div>
+                <div class="back cover-back-blank">
+                    </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div class="chatbot-wrapper">
+        <button class="chatbot-toggle-btn pulse" onclick="toggleChat()">
+            <span class="chat-icon">🛎️</span>
+            <span class="badge">Guia</span>
+        </button>
+
+        <div class="chatbot-box" id="chatbotBox">
+            <div class="chatbot-header">
+                <div class="bot-info">
+                    <span class="bot-status"></span>
+                    <div>
+                        <h4>Concierge Sampa</h4>
+                        <p>Guia Especialista</p>
+                    </div>
+                </div>
+                <button class="chat-close-btn" onclick="toggleChat()">✕</button>
+            </div>
+            
+            <div class="chatbot-messages" id="chatMessages">
+                <div class="message bot">
+                    Bem-vindo ao <strong>Sampa de Papel</strong>! 🏙️<br><br>
+                    Sou seu guia virtual (Concierge). O que você deseja explorar agora? Escolha uma opção abaixo:
+                </div>
+            </div>
+
+            <div class="chat-menu-options" id="chatOptions">
+                <button onclick="perguntaPronta('masp')">🎨 Sobre o MASP</button>
+                <button onclick="perguntaPronta('liberdade')">⛩️ Bairro da Liberdade</button>
+                <button onclick="perguntaPronta('historia')">📜 Fundação de SP</button>
+                <button onclick="perguntaPronta('gastronomia')">🍕 Onde comer?</button>
+                <button onclick="perguntaPronta('curiosidade')">✨ Curiosidade Aleatória</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation-controls">
+        <button id="prev-btn" onclick="voltarPagina()" disabled>◀ Voltar</button>
+        <button id="next-btn" onclick="proximaPagina()">Avançar ▶</button>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 - Desenvolvido por Kauê Vieira Rodrigues para fins acadêmicos.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

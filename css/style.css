@@ -1,0 +1,810 @@
+/* ==========================================
+   RESET E ESTILOS GERAIS
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+h1, h2, h3, .logo {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* VARIÁVEIS DE TEMA (CLARO / ESCURO) */
+body.light-mode {
+    background-color: #f4f1ea;
+    color: #333;
+}
+body.dark-mode {
+    background-color: #121212;
+    color: #e0e0e0;
+}
+
+/* ==========================================
+   CABEÇALHO
+   ========================================== */
+.site-header {
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    z-index: 100;
+    transition: background-color 0.5s ease;
+}
+
+body.light-mode .site-header {
+    background-color: #ffffff;
+    border-bottom: 2px solid #d4af37;
+}
+
+body.dark-mode .site-header {
+    background-color: #1a1a1a;
+    border-bottom: 2px solid #cc1111;
+}
+
+.logo {
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+body.light-mode .logo { color: #111; }
+body.dark-mode .logo { color: #fff; }
+
+.logo-text {
+    background: linear-gradient(135deg, #d4af37 0%, #cc1111 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-menu button {
+    background: transparent;
+    padding: 8px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+body.light-mode .nav-menu button {
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    color: #b89321;
+}
+body.light-mode .nav-menu button:hover {
+    background-color: #d4af37;
+    color: #fff;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+}
+
+body.dark-mode .nav-menu button {
+    border: 1px solid rgba(204, 17, 17, 0.5);
+    color: #ff4d4d;
+}
+body.dark-mode .nav-menu button:hover {
+    background-color: #cc1111;
+    color: #fff;
+    box-shadow: 0 0 10px rgba(204, 17, 17, 0.5);
+}
+
+/* BOTAO DE ALTERNAR TEMA COM ANIMAÇÃO */
+.btn-theme-toggle {
+    background: transparent;
+    border: 1px solid transparent;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+body.light-mode .btn-theme-toggle {
+    border-color: #222;
+    color: #222;
+}
+body.light-mode .btn-theme-toggle:hover {
+    background-color: #222;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+body.dark-mode .btn-theme-toggle {
+    border-color: #d4af37;
+    color: #d4af37;
+}
+body.dark-mode .btn-theme-toggle:hover {
+    background-color: #d4af37;
+    color: #111;
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+}
+
+/* Animação do Ícone 🌗 */
+.theme-icon {
+    display: inline-block;
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-theme-toggle:hover .theme-icon {
+    transform: rotate(360deg) scale(1.2);
+}
+
+.btn-theme-toggle:active {
+    transform: scale(0.95);
+}
+
+/* ==========================================
+   WIDGET DO NARRADOR
+   ========================================== */
+.narrator-header-widget {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+body.light-mode .narrator-header-widget {
+    background-color: rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+body.dark-mode .narrator-header-widget {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.widget-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+}
+
+body.light-mode .widget-controls { color: #333; }
+body.dark-mode .widget-controls { color: #e0e0e0; }
+
+.widget-controls select {
+    background-color: #222;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 3px 8px;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.btn-widget-gold, .btn-widget-red {
+    padding: 4px 12px;
+    border: none;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-widget-gold { background-color: #d4af37; color: #111; }
+.btn-widget-gold:hover { background-color: #ffea53; }
+.btn-widget-red { background-color: #e74c3c; color: #fff; }
+.btn-widget-red:hover { background-color: #ff6b5a; }
+
+.widget-controls button.active-btn {
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+    outline: 1.5px solid #d4af37;
+}
+
+.narrator-header-widget .equalizer {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 14px;
+    width: 18px;
+}
+
+.narrator-header-widget .equalizer .bar {
+    width: 2px;
+    height: 3px;
+    background-color: #d4af37;
+    border-radius: 1px;
+}
+
+.narrator-header-widget .equalizer.playing .bar {
+    animation: bounce 0.8s ease infinite alternate;
+}
+.narrator-header-widget .equalizer.playing .bar:nth-child(2) { animation-delay: 0.15s; }
+.narrator-header-widget .equalizer.playing .bar:nth-child(3) { animation-delay: 0.3s; }
+.narrator-header-widget .equalizer.playing .bar:nth-child(4) { animation-delay: 0.45s; }
+
+@keyframes bounce {
+    100% { height: 12px; }
+}
+
+/* ==========================================
+   CONTAINER DO LIVRO COM IMAGEM DE SP
+   ========================================== */
+.book-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 2000px;
+    padding: 40px 20px;
+    background-image: url('../imagens/fundo_sp.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+.sp-bg-overlay::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.55);
+    z-index: 1;
+}
+
+/* O LIVRO */
+.book {
+    position: relative;
+    width: 450px;
+    height: 550px;
+    transition: transform 0.5s ease-out, box-shadow 0.5s ease;
+    transform-style: preserve-3d;
+    z-index: 2;
+}
+
+.book:hover {
+    transform: rotateX(4deg) rotateY(-4deg) translateY(-5px);
+}
+
+/* Páginas */
+.paper {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    perspective: 1500px;
+    transform-style: preserve-3d;
+    transform-origin: left center;
+    transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+.front, .back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    backface-visibility: hidden;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: inset 3px 0px 20px rgba(0,0,0,0.15), 5px 5px 15px rgba(0,0,0,0.3);
+    border-radius: 4px 12px 12px 4px;
+    cursor: pointer;
+    transition: background-color 0.5s ease, border-color 0.5s ease;
+}
+
+.back {
+    transform: rotateY(180deg);
+    border-radius: 12px 4px 4px 12px;
+}
+
+.paper.flipped {
+    transform: rotateY(-180deg);
+}
+
+/* TEXTURAS ADAPTATIVAS DAS PÁGINAS */
+body.light-mode .page-texture {
+    background-image: url('../imagens/textura_papel.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-blend-mode: multiply;
+    background-color: #fdfaf2;
+    border: 1px solid #e3dec3;
+}
+
+body.dark-mode .page-texture {
+    background-image: url('../imagens/textura_papel.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-blend-mode: difference;
+    background-color: #222222;
+    border: 1px solid #3d3d3d;
+}
+
+/* Efeito de Vinco Central */
+.front::after, .back::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 15px;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+}
+.front::after {
+    left: 0;
+    background: linear-gradient(to right, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0) 100%);
+}
+.back::after {
+    right: 0;
+    background: linear-gradient(to left, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0) 100%);
+}
+
+/* ==========================================
+   A CAPA
+   ========================================== */
+.cover-front {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.85)), url('../imagens/capa_sp.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border: 3px solid #d4af37;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+}
+
+.cover-content {
+    margin-top: 25px;
+}
+
+.cover-content h1 {
+    font-size: 2.3rem;
+    color: #fff;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.9);
+    border-bottom: 2px solid #d4af37;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.cover-content p {
+    font-size: 1.1rem;
+    color: #f0f0f0;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.8);
+    line-height: 1.4;
+}
+
+.btn-open {
+    padding: 12px 35px;
+    background-color: #d4af37;
+    color: #111;
+    border: none;
+    border-radius: 25px;
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    transition: all 0.3s ease;
+    z-index: 5;
+}
+
+.btn-open:hover {
+    background-color: #fff;
+    color: #111;
+    transform: scale(1.05);
+}
+
+.cover-back {
+    background: linear-gradient(135deg, #222 0%, #111 100%);
+    color: #d4af37;
+    border: 3px solid #d4af37;
+    text-align: center;
+    justify-content: center;
+}
+
+.cover-back-blank {
+    background: #111;
+    border-radius: 12px 4px 4px 12px;
+}
+
+/* ==========================================
+   CONTEÚDO DAS PÁGINAS (SEMPRE ESCURO PARA LEITURA)
+   ========================================== */
+.page-content {
+    color: #111111 !important; /* Letras sempre pretas para máxima acessibilidade */
+    transition: none;
+}
+
+.page-content h2 {
+    font-size: 1.8rem;
+    border-bottom: 2px solid #cc1111;
+    padding-bottom: 5px;
+    margin-bottom: 12px;
+    color: #111111 !important;
+}
+
+.page-content p {
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+}
+
+.monument-frame {
+    width: 100%;
+    height: 180px;
+    border: 4px solid #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 8px;
+    transition: transform 0.3s ease;
+}
+
+.monument-frame:hover {
+    transform: scale(1.02) rotate(1deg);
+}
+
+.monument-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.caption {
+    font-size: 0.85rem;
+    font-style: italic;
+    text-align: center;
+    margin-top: -3px;
+    margin-bottom: 8px;
+}
+
+body.light-mode .caption { color: #555555 !important; }
+body.dark-mode .caption { color: #222222 !important; }
+
+.avatar-frame {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #d4af37;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.avatar-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+blockquote {
+    border-left: 5px solid #cc1111;
+    padding: 12px 18px;
+    font-style: italic;
+}
+
+body.light-mode blockquote, body.dark-mode blockquote {
+    background-color: rgba(204, 17, 17, 0.05);
+    color: #222222 !important;
+}
+
+.page-number {
+    align-self: flex-end;
+    font-size: 0.85rem;
+    font-family: 'Oswald', sans-serif;
+    color: #555555 !important;
+}
+
+/* ==========================================
+   MOLDURA DA SUA FOTO PROFISSIONAL (POLAROID)
+   ========================================== */
+.portfolio-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px dashed rgba(0,0,0,0.15);
+    padding-bottom: 12px;
+}
+
+.dev-photo-polaroid {
+    width: 80px;
+    height: 95px;
+    background: #ffffff;
+    padding: 6px 6px 16px 6px;
+    box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.25);
+    border: 1px solid #e2e2e2;
+    transform: rotate(-3deg);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.dev-photo-polaroid:hover {
+    transform: rotate(0deg) scale(1.08);
+    box-shadow: 4px 8px 15px rgba(0, 0, 0, 0.35);
+}
+
+.dev-photo-polaroid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 1px solid #ddd;
+}
+
+.cargo-title {
+    color: #cc1111 !important; 
+    font-weight: bold; 
+    font-size: 0.95rem; 
+    margin: 0; 
+    font-family: 'Oswald'; 
+    text-transform: uppercase; 
+    letter-spacing: 1px;
+}
+
+body.light-mode .custom-quote, body.dark-mode .custom-quote {
+    border-color: #d4af37;
+    background-color: rgba(212, 175, 55, 0.08);
+    color: #222222 !important;
+}
+
+/* ==========================================
+   CHATBOT CONCIERGE PREMIUM
+   ========================================== */
+.chatbot-wrapper {
+    position: fixed;
+    bottom: 35px;
+    right: 35px;
+    z-index: 2000;
+}
+
+.chatbot-toggle-btn {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: #111;
+    color: #d4af37;
+    border: 3px solid #d4af37;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.chatbot-toggle-btn .chat-icon { font-size: 1.8rem; }
+.chatbot-toggle-btn .badge { font-family: 'Oswald'; font-size: 0.7rem; font-weight: bold; }
+
+.pulse {
+    animation: pulse-gold 2s infinite;
+}
+
+@keyframes pulse-gold {
+    0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+}
+
+.chatbot-box {
+    display: none;
+    width: 350px;
+    height: 500px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.6);
+    border: 1px solid #d4af37;
+    flex-direction: column;
+    position: absolute;
+    bottom: 85px;
+    right: 0;
+    overflow: hidden;
+    animation: chatOpen 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+}
+
+@keyframes chatOpen {
+    from { opacity: 0; transform: scale(0.8) translateY(50px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.chatbot-header {
+    background: #111;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40"><path d="M0 0h20v20H0zM20 20h20v20H20z" fill="%23222"/></svg>');
+    color: #fff;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #d4af37;
+}
+
+.bot-info { display: flex; align-items: center; gap: 12px; }
+.bot-status { width: 10px; height: 10px; background: #2ecc71; border-radius: 50%; box-shadow: 0 0 8px #2ecc71; }
+.bot-info h4 { font-family: 'Oswald'; font-size: 1.1rem; color: #d4af37; margin: 0; }
+.bot-info p { font-size: 0.75rem; margin: 0; color: #888; }
+
+.chatbot-messages {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background: #fafafa;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.message {
+    padding: 12px 16px;
+    border-radius: 18px;
+    font-size: 0.95rem;
+    max-width: 85%;
+    line-height: 1.5;
+}
+
+.message.bot { background: #eee; color: #111; align-self: flex-start; border-bottom-left-radius: 2px; border: 1px solid #ddd; }
+.message.user { background: #111; color: #d4af37; align-self: flex-end; border-bottom-right-radius: 2px; font-weight: bold; }
+
+.chat-menu-options {
+    padding: 15px;
+    background: #fff;
+    border-top: 1px solid #eee;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+}
+
+.chat-menu-options button {
+    background: #fff;
+    border: 1px solid #d4af37;
+    color: #111;
+    padding: 10px 15px;
+    border-radius: 12px;
+    text-align: left;
+    font-family: 'Oswald';
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.chat-menu-options button:hover {
+    background: #111;
+    color: #d4af37;
+    padding-left: 20px;
+}
+
+.chat-menu-options button::after { content: '→'; opacity: 0.5; }
+
+.chat-close-btn { background: none; border: none; color: #fff; cursor: pointer; font-size: 1.2rem; }
+
+/* Adaptador de cores do Chatbot no Modo Escuro */
+body.dark-mode .chatbot-box {
+    background-color: #1a1a1a;
+    border-color: #cc1111;
+}
+body.dark-mode .chatbot-messages {
+    background-color: #121212;
+}
+body.dark-mode .message.bot {
+    background-color: #222;
+    color: #fff;
+    border-color: #333;
+}
+body.dark-mode .chat-menu-options {
+    background-color: #1a1a1a;
+    border-top: 1px solid #2d2d2d;
+}
+body.dark-mode .chat-menu-options button {
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+    border-color: #cc1111;
+}
+body.dark-mode .chat-menu-options button:hover {
+    background-color: #cc1111;
+    color: #fff;
+}
+
+/* ==========================================
+   CONTROLES E RODAPÉ
+   ========================================== */
+.navigation-controls {
+    text-align: center;
+    padding: 15px;
+    transition: background-color 0.5s ease;
+}
+
+body.light-mode .navigation-controls { background-color: #ffffff; }
+body.dark-mode .navigation-controls { background-color: #1a1a1a; }
+
+.navigation-controls button {
+    padding: 10px 25px;
+    margin: 0 10px;
+    background-color: #222;
+    color: #d4af37;
+    border: 1px solid #d4af37;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.navigation-controls button:hover:not(:disabled) {
+    background-color: #d4af37;
+    color: #111;
+}
+
+.navigation-controls button:disabled {
+    color: #444;
+    border-color: #333;
+    cursor: not-allowed;
+}
+
+body.dark-mode .navigation-controls button {
+    border-color: #cc1111;
+    color: #cc1111;
+}
+body.dark-mode .navigation-controls button:hover:not(:disabled) {
+    background-color: #cc1111;
+    color: #fff;
+}
+
+.site-footer {
+    text-align: center;
+    padding: 20px;
+    transition: background-color 0.5s, border-color 0.5s;
+}
+
+body.light-mode .site-footer {
+    background-color: #ffffff;
+    color: #666;
+    border-top: 2px solid #d4af37;
+}
+
+body.dark-mode .site-footer {
+    background-color: #1a1a1a;
+    color: #888;
+    border-top: 2px solid #cc1111;
+}
